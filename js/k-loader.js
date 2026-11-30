@@ -39,12 +39,15 @@ var K = (function () {
         pending[src] = new Promise(function (ok, fail) {
             var el = document.createElement('script');
             var done = false;
+            /* 文本对照包 6.4MB，慢网络上 20 秒根本下不完；
+               单独给它 150 秒，其余包保持原闸门，免得真卡死时等太久。 */
+            var limit = src.indexOf('ocean') >= 0 ? 150000 : TIMEOUT;
             var timer = setTimeout(function () {
                 if (done) return;
                 done = true;
                 delete pending[src];        /* 删掉才能重试；留着只是一句写死的 reject */
                 fail(new Error('载入超时：' + src));
-            }, TIMEOUT);
+            }, limit);
             el.src = src;
             el.async = false;          /* 动态插入默认 async，会打乱「共用包在前」的顺序 */
             el.onload = function () {

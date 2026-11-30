@@ -1,4 +1,4 @@
-/* 符文工房 海洋（RFO / Rune Factory: Tides of Destiny）锻造配方表。
+/* 符文工房 海洋奇缘（RFO / Rune Factory: Tides of Destiny）锻造配方表。
    由 _build_rfo_forge.py 生成，不要手改。
    单一来源：crimsontear.com《Rune Factory: Tides of Destiny》Game Guide「recipes/forge」。
    该源为纯文本展平表，各类武器列数不同，本文件按原表列数出表（families 各自带 cols），

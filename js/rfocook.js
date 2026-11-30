@@ -1,4 +1,4 @@
-// 《符文工房 海洋》料理与药学配方数据（自动生成，勿手改）
+// 《符文工房 海洋奇缘》料理与药学配方数据（自动生成，勿手改）
 
 // 来源：biligame 符文工房 wiki RFOrecipecook / RFOrecipepharmacy
 

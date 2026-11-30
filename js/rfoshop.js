@@ -1,4 +1,4 @@
-// 由 _build_rfo_shop.py 生成｜符文工房 海洋（Tides of Destiny）城镇商店售卖列表（买价）
+// 由 _build_rfo_shop.py 生成｜符文工房 海洋奇缘（Tides of Destiny）城镇商店售卖列表（买价）
 // 源：GameFAQs Store Guide (faqs/65623) + freyashawk General Guide 交叉
 const RFO_SHOP = {
  "src": "GameFAQs《Rune Factory: Tides of Destiny – Store Guide》(faqs/65623) ＋ freyashawk《Tides of Destiny General Guide》（交叉核对解锁阶段）",

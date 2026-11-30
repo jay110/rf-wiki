@@ -150,7 +150,7 @@ const GAMES = [
         ],
     },
     {
-        id: 'rfo', no: 'O', name: '符文工房 海洋', short: '海洋',
+        id: 'rfo', no: 'O', name: '符文工房 海洋奇缘', short: '海洋奇缘',
         jp: 'ルーンファクトリー オーシャンズ', en: 'Rune Factory: Tides of Destiny',
         date: '2011-02-24', plat: 'Wii／PlayStation 3', dev: 'Neverland', pub: 'Marvelous Entertainment',
         stage: '芬迪海域', stageJp: 'フェニス', hero: '亚赛尔／索妮娅', heroJp: 'アゼル／ソニア',

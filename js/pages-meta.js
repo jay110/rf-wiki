@@ -514,7 +514,7 @@ var PAGES_META = [
     {
         "key": "ocean_text",
         "group": "lore",
-        "title": "海洋文本对照",
+        "title": "海洋奇缘文本对照",
         "icon": "book",
         "gms": [
             "rfo"

@@ -1852,7 +1852,7 @@ function onLoadProgress(done, total) {
 
 function paintTip() {
     const tip = document.getElementById('loadTip');
-    if (tip) tip.textContent = '正在载入资料…… ' + Math.round(_barShown) + '%';
+    if (tip) tip.textContent = _loadPrefix + Math.round(_barShown) + '%';
 }
 
 function startLoadBar() {
@@ -1889,7 +1889,13 @@ function stopLoadBar() {
     if (typeof K !== 'undefined' && K.offProgress) K.offProgress(onLoadProgress);
 }
 
-function showLoading() {
+let _loadPrefix = '正在载入资料…… ';
+function showLoading(need) {
+    /* 海洋文本包 6.4MB，进度条只能到「包」这一级，中间会爬得很慢；
+       先把「这次下的是大文件」说清楚，别让人以为点坏了。 */
+    _loadPrefix = (need && need.page === 'ocean_text')
+        ? '正在载入海洋奇缘文本（约 6MB，首次稍慢）…… '
+        : '正在载入资料…… ';
     const m = document.getElementById('main');
     if (!m) return;
     /* 首屏骨架（index.html 里 #boot）本身就在说这件事，替换掉只会让人多读一行字 */
@@ -1914,7 +1920,7 @@ function render() {
             || (need.cross && !K.hasCross());
         if (lack) {
             const sig = location.hash;
-            if (_waitingFor !== sig) { _waitingFor = sig; showLoading(); }
+            if (_waitingFor !== sig) { _waitingFor = sig; showLoading(need); }
             K.ready(need).then(() => {
                 _waitingFor = '';
                 if (location.hash === sig) finishLoadBar(render);

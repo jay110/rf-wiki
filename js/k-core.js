@@ -70,7 +70,7 @@ function icon(name, cls) {
    正文加载后仍按原文计算，两者由 _test_changelog.js 断言一致。 */
 const CHANGELOG_HEAD = {
     updated: "2026-11-30",
-    latest: ["第两百六十五：加了一页「海洋文本对照」——只收校对稿，没收的 10451 条一条…", "第两百六十四：每作封面右上角加了个「OP」——视频不落地，点开是站内的 B 站外…", "第两百六十三：龙之天地点「料理」只有两段话——317 天的数据一直躺在包里，只是…", "第两百六十二：切页也有进度条——真实进度只到「包」这一级，中间那段由界面自己补", "第两百六十一：镜像线路上点一下就跳去 jsDelivr 的文件列表——base …", "第两百六十：进站先过一张标题屏——符文环一笔画出、芜菁弹出、站名逐行落下，首页封…"],
+    latest: ["第两百六十六：作品名改成「符文工房 海洋奇缘」，顺手给大文本包松了超时闸门", "第两百六十五：加了一页「海洋文本对照」——只收校对稿，没收的 10451 条一条…", "第两百六十四：每作封面右上角加了个「OP」——视频不落地，点开是站内的 B 站外…", "第两百六十三：龙之天地点「料理」只有两段话——317 天的数据一直躺在包里，只是…", "第两百六十二：切页也有进度条——真实进度只到「包」这一级，中间那段由界面自己补", "第两百六十一：镜像线路上点一下就跳去 jsDelivr 的文件列表——base …"],
 };
 
 ;
@@ -226,7 +226,7 @@ const GAMES = [
         ],
     },
     {
-        id: 'rfo', no: 'O', name: '符文工房 海洋', short: '海洋',
+        id: 'rfo', no: 'O', name: '符文工房 海洋奇缘', short: '海洋奇缘',
         jp: 'ルーンファクトリー オーシャンズ', en: 'Rune Factory: Tides of Destiny',
         date: '2011-02-24', plat: 'Wii／PlayStation 3', dev: 'Neverland', pub: 'Marvelous Entertainment',
         stage: '芬迪海域', stageJp: 'フェニス', hero: '亚赛尔／索妮娅', heroJp: 'アゼル／ソニア',
@@ -938,7 +938,7 @@ var PAGES_META = [
     {
         "key": "ocean_text",
         "group": "lore",
-        "title": "海洋文本对照",
+        "title": "海洋奇缘文本对照",
         "icon": "book",
         "gms": [
             "rfo"
@@ -2918,7 +2918,7 @@ function onLoadProgress(done, total) {
 
 function paintTip() {
     const tip = document.getElementById('loadTip');
-    if (tip) tip.textContent = '正在载入资料…… ' + Math.round(_barShown) + '%';
+    if (tip) tip.textContent = _loadPrefix + Math.round(_barShown) + '%';
 }
 
 function startLoadBar() {
@@ -2955,7 +2955,13 @@ function stopLoadBar() {
     if (typeof K !== 'undefined' && K.offProgress) K.offProgress(onLoadProgress);
 }
 
-function showLoading() {
+let _loadPrefix = '正在载入资料…… ';
+function showLoading(need) {
+    /* 海洋文本包 6.4MB，进度条只能到「包」这一级，中间会爬得很慢；
+       先把「这次下的是大文件」说清楚，别让人以为点坏了。 */
+    _loadPrefix = (need && need.page === 'ocean_text')
+        ? '正在载入海洋奇缘文本（约 6MB，首次稍慢）…… '
+        : '正在载入资料…… ';
     const m = document.getElementById('main');
     if (!m) return;
     /* 首屏骨架（index.html 里 #boot）本身就在说这件事，替换掉只会让人多读一行字 */
@@ -2980,7 +2986,7 @@ function render() {
             || (need.cross && !K.hasCross());
         if (lack) {
             const sig = location.hash;
-            if (_waitingFor !== sig) { _waitingFor = sig; showLoading(); }
+            if (_waitingFor !== sig) { _waitingFor = sig; showLoading(need); }
             K.ready(need).then(() => {
                 _waitingFor = '';
                 if (location.hash === sig) finishLoadBar(render);

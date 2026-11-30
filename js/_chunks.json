@@ -159,20 +159,20 @@
     "js/pages.js"
   ],
   "sha": {
-    "core": "90efb1da33c8c47e",
-    "shared": "7935ee21aa5429a4",
+    "core": "81177ba1c6ff0ec0",
+    "shared": "b73fc44b8ae3e856",
     "cross": "428fe42e76b17f63",
-    "body": "e2b44f7a2ff1b0dc",
+    "body": "b1d65fb1b723364e",
     "npc": "a19539db7e09baab",
     "game:rf1": "57c60e3cd2da42b3",
     "game:rf2": "a04cf7bc3dceb418",
     "game:rf3": "7710378fdb93de5f",
     "game:rff": "f7cc8d3932f40ea5",
-    "game:rfo": "9e3654e80e5964e0",
+    "game:rfo": "85c0d244323f56b2",
     "game:rf4": "f0c058ebf17f1f5d",
     "game:rf5": "2d7dfa77a74848b4",
     "game:azuma": "0c753ddbe99f7f39",
-    "page:changelog": "b9d7ce207748c3e8",
+    "page:changelog": "6c488f5a6de07a6b",
     "page:ocean_text": "c7183549570e2479"
   }
 }
