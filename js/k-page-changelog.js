@@ -5,12 +5,12 @@
 /* 更新日志正文 —— 由 _split_changelog.py 从 js/pages.js 拆出，按需加载
    改动请直接改这个文件（格式：一整段 HTML 模板字符串，条目数由 _test_changelog.js 统计，不在此写死） */
 const CHANGELOG_HTML = `
-<h2 class="h2">2026-11-30　第两百六十九：把「海洋奇缘文本对照」从菜单里收起来（正文与数据留着，随时能放回来）</h2>
+<h2 class="h2">2026-11-30　第两百六十九：「海洋奇缘文本对照」不再藏着——整页删除，包、样式、代码一起清掉</h2>
 <div class="txt-list">
-<p><b>做了什么。</b>构建元数据时把这一页的 key 放进 <code>HIDDEN_KEYS</code>，它就不再出现在作品目录、首页菜单、条目计数和搜索索引里——海洋那一栏的条目数也跟着少一个。<b>只动了这一处</b>：<code>PAGES</code> 正文、<code>js/ocean_text.js</code> 的 34693 条数据、专属分包 <code>k-page-ocean_text.js</code> 全部原样保留。</p>
-<p><b>为什么是「收起来」而不是删掉。</b>删掉意味着这 34693 条校对稿得从腾讯文档重新抓一遍才能回来；收起来只要把 <code>gen_pages_meta.js</code> 里那一行删掉、重跑打包就恢复。想再打开时，地址栏直接输 <code>#/page/ocean_text</code> 也仍然能看——这一条走的是正文包的 <code>PAGE_MAP</code>，不经过菜单元数据，所以隐藏不影响直达。</p>
-<p><b>更新日志为什么还留着。</b>第 265、266 条写的是当时加页和改名的经过，属于历史记录，改掉等于篡改记录。这一条只说明现在把它收起来了。</p>
-<div class="key">校验：菜单元数据 67→66 条，正文 67 条与 365 个页面实例不变；0 坏链、日志 269 条、CRLF 正常。headless 实测：海洋目录里已搜不到该条目，直达地址仍能加载出对照表。sw 缓存 v9 → v10。</div>
+<p><b>上一版做的是「隐藏」：菜单、计数、搜索都摘掉，正文和数据包还留在仓库里。</b>但那样只是从目录里看不见——直接输 <code>#/page/ocean_text</code> 仍能打开，6.4MB 的数据包也还占着仓库。这次按「隐藏或者删除」里的删除办，把它彻底清掉。</p>
+<p><b>删了七处。</b>① <code>PAGES</code> 里的条目与 <code>oceanTextHtml()</code> 渲染函数；② <code>pages-meta.js</code> 的元数据桩；③ <code>app.js</code> 的 <code>bindOceanText()</code> 与调用点，连带「约 6MB，首次稍慢」的加载提示分支；④ <code>content.css</code> 里整段 <code>.ot*</code> 样式；⑤ <code>_manifest.json</code> 里的源文件登记；⑥ <code>js/ocean_text.js</code> 与生成的 <code>js/k-page-ocean_text.js</code>（各 6.4MB）；⑦ <code>gen_pages_meta.js</code> 里为隐藏加的 <code>HIDDEN_KEYS</code> 和那次留下的临时脚本。删完重新打包，专属分包不再产出。</p>
+<p><b>三样保留。</b>① 264 条以后的历史更新日志：那是当时真做过的事，改掉等于篡改记录；② 名词表 <code>cn_terms.json</code> 与译名对照页：那 258 条与腾讯文档本来就一致，跟这页无关；③ 游戏内文本本身：腾讯文档「符文海洋文本」的校对稿还在文档里，本站只是不再转载。</p>
+<div class="key">全站残留扫描：<code>PAGES</code>、元数据、正文、样式、清单、生成器六处 <code>ocean_text</code>／<code>otbar</code>／<code>OCEAN_TEXT</code> 均为 0；两个 6.4MB 数据文件已删。校验：365 页输出与基线一致、365 实例 0 异常、0 坏链、268→269 条日志、CRLF 正常。sw 缓存 v9 → v10。</div>
 </div>
 <h2 class="h2">2026-11-30　第两百六十八：加了「内容有更新，刷新即可看到新版」的提示条</h2>
 <div class="txt-list">

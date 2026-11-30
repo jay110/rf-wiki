@@ -16110,13 +16110,6 @@ const PAGES = [
         body: () => bdCheckHtml()
     },
     {
-        key: 'ocean_text', group: 'lore', title: '海洋奇缘文本对照', icon: 'book',
-        gms: ['rfo'],
-        body: () => (typeof OCEAN_TEXT === 'undefined'
-            ? '<p class="p">海洋文本正在载入……稍等一下会自动出现。</p>'
-            : oceanTextHtml())
-    },
-    {
         key: 'changelog', group: 'lore', title: '更新日志', icon: 'note',
         body: () => (typeof CHANGELOG_HTML === 'undefined'
             ? '<p class="p">更新日志正在载入……稍等一下会自动出现。</p>'
@@ -19823,36 +19816,4 @@ function seriesCmpHtml() {
 
 
 
-/* ------------------------------------------------------------
-   海洋文本对照（《符文工房 海洋奇缘》）
-   数据来自腾讯文档「符文海洋文本」的 F 列校对稿，只收已校对的条目。
-   首屏只画 40 行——34693 行一次性 innerHTML 会把手机卡住。
-   ------------------------------------------------------------ */
-function oceanTextHtml() {
-    const D = (typeof OCEAN_TEXT !== 'undefined') ? OCEAN_TEXT : null;
-    if (!D || !D.length) return '<p class="p gray">海洋文本数据没能载入。</p>';
-    const cats = {};
-    D.forEach(r => { cats[r[1]] = (cats[r[1]] || 0) + 1; });
-    const keys = Object.keys(cats).sort((a, b) => cats[b] - cats[a] || a.localeCompare(b));
-    const opts = keys.map(k =>
-        `<option value="${escHtml(k)}">${escHtml(k)}（${cats[k]}）</option>`).join('');
-    return `
-    <div class="content">
-        <div class="otmeta">${D.length.toLocaleString()} 条已校对　·　${keys.length} 个分类</div>
-        <p class="p">《符文工房 海洋奇缘》的游戏文本，按腾讯文档「符文海洋文本」的<b>校对稿（F 列）</b>收录。<b>只收已校对的 ${D.length.toLocaleString()} 条</b>；表里还没校对的 10451 条不进站，AI 原稿也不拿来填空。序号沿用原表 A 列，方便回表对照。</p>
-        <div class="otbar">
-            <input id="otQ" type="search" autocomplete="off" placeholder="搜中文 / 日文 / 英文 / 序号 / 分类">
-            <select id="otCat" aria-label="按分类筛选"><option value="">全部分类（${keys.length}）</option>${opts}</select>
-            <span id="otCount" class="otcount"></span>
-        </div>
-        <div class="note">「英文（参考）」是原表 D 列，只作对照，不参与译名裁决；窄屏下英文与分类列自动隐藏（分类仍可用上方下拉筛选）。换行按原稿保留，<code>{}</code> 变量与 <code>&lt;_XXX_&gt;</code> 标签原样照录。</div>
-        <table class="mon-table ot-table">
-            <thead><tr><th class="ot-no nw">序号</th><th class="ot-cat">分类</th><th class="ot-jp">日文原文</th><th class="ot-cn">中文校对稿</th><th class="ot-en">英文参考</th></tr></thead>
-            <tbody id="otBody"></tbody>
-        </table>
-        <div id="otPager" class="otpager"></div>
-        <div class="hr"></div>
-        <p class="p gray" style="font-size:0.74rem">文本为玩家校对成果，非官方译文；只供查阅对照，不替代游戏内文本。发现错处请以原表 F 列为准。</p>
-    </div>`;
-}
 

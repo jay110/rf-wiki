@@ -150,19 +150,16 @@
   "pages": {
     "changelog": [
       "js/changelog.js"
-    ],
-    "ocean_text": [
-      "js/ocean_text.js"
     ]
   },
   "body": [
     "js/pages.js"
   ],
   "sha": {
-    "core": "ba85f54b186befa1",
+    "core": "2a2bd9ef87591501",
     "shared": "b73fc44b8ae3e856",
     "cross": "428fe42e76b17f63",
-    "body": "b1d65fb1b723364e",
+    "body": "7aeffe34b9dd1285",
     "npc": "a19539db7e09baab",
     "game:rf1": "57c60e3cd2da42b3",
     "game:rf2": "a04cf7bc3dceb418",
@@ -172,7 +169,6 @@
     "game:rf4": "f0c058ebf17f1f5d",
     "game:rf5": "2d7dfa77a74848b4",
     "game:azuma": "0c753ddbe99f7f39",
-    "page:changelog": "6ab34a4ec1ee4642",
-    "page:ocean_text": "c7183549570e2479"
+    "page:changelog": "806a6c0d50ac71f8"
   }
 }

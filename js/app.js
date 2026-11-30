@@ -1892,9 +1892,7 @@ let _loadPrefix = '正在载入资料…… ';
 function showLoading(need) {
     /* 海洋文本包 6.4MB，进度条只能到「包」这一级，中间会爬得很慢；
        先把「这次下的是大文件」说清楚，别让人以为点坏了。 */
-    _loadPrefix = (need && need.page === 'ocean_text')
-        ? '正在载入海洋奇缘文本（约 6MB，首次稍慢）…… '
-        : '正在载入资料…… ';
+    _loadPrefix = '正在载入资料…… ';
     const m = document.getElementById('main');
     if (!m) return;
     /* 首屏骨架（index.html 里 #boot）本身就在说这件事，替换掉只会让人多读一行字 */
@@ -2044,7 +2042,6 @@ function renderNow() {
     }
 
     /* 海洋文本：筛选、搜索、分页都在已下好的数据包里做，不再发请求 */
-    if (document.getElementById('otBody')) bindOceanText();
 
     /* 首页搜索 + 边打字边出条目建议 */
     const q = document.getElementById('q');
@@ -2385,70 +2382,3 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 
-/* 海洋文本页的本地筛选：34693 条都在内存里，一次 filter 约十几毫秒。
-   表格只画当前页 40 行，避免在一个 <tbody> 里塞几万个节点。 */
-function bindOceanText() {
-    const D = (typeof OCEAN_TEXT !== 'undefined') ? OCEAN_TEXT : [];
-    const q = document.getElementById('otQ');
-    const sel = document.getElementById('otCat');
-    const body = document.getElementById('otBody');
-    const cnt = document.getElementById('otCount');
-    const pager = document.getElementById('otPager');
-    if (!body || !q || !sel) return;
-    const SIZE = 40;
-    let view = D, page = 0;
-
-    const cell = t => escHtml(t || '').replace(/\r?\n/g, '<br>');
-    const rows = list => list.map(r => {
-        const hay = (r[0] + ' ' + r[1] + ' ' + r[2] + ' ' + r[3] + ' ' + r[4]).toLowerCase();
-        return `<tr data-s="${escHtml(hay)}"><td class="nw ot-no">${r[0]}</td>`
-            + `<td class="ot-cat">${cell(r[1])}</td>`
-            + `<td class="ot-jp" lang="ja">${cell(r[2])}</td>`
-            + `<td class="ot-cn">${cell(r[4])}</td>`
-            + `<td class="ot-en">${cell(r[3])}</td></tr>`;
-    }).join('');
-
-    const paint = () => {
-        const from = page * SIZE;
-        body.innerHTML = rows(view.slice(from, from + SIZE));
-        if (cnt) cnt.textContent = view.length
-            ? (view.length.toLocaleString() + ' 条 · 第 ' + (page + 1)
-                + '/' + Math.ceil(view.length / SIZE) + ' 页')
-            : '没有命中';
-        if (!pager) return;
-        const np = Math.ceil(view.length / SIZE);
-        if (np <= 1) { pager.innerHTML = ''; return; }
-        const btn = (n, label, dis) =>
-            `<button type="button" class="otpg${n === page ? ' on' : ''}"`
-            + ` data-p="${n}"${dis ? ' disabled' : ''}>${label}</button>`;
-        const list = [];
-        list.push(btn(Math.max(0, page - 1), '‹', page === 0));
-        let a = Math.max(0, Math.min(page - 2, np - 5));
-        let b = Math.min(np, a + 5);
-        if (page < 3) b = Math.min(np, 5);
-        if (page > np - 4) { a = Math.max(0, np - 5); b = np; }
-        for (let i = a; i < b; i++) list.push(btn(i, String(i + 1), false));
-        list.push(btn(Math.min(np - 1, page + 1), '›', page === np - 1));
-        pager.innerHTML = list.join('');
-    };
-
-    const apply = () => {
-        const v = q.value.trim().toLowerCase();
-        const c = sel.value;
-        view = D.filter(r => (!c || r[1] === c)
-            && (!v || (r[0] + ' ' + r[1] + ' ' + r[2] + ' ' + r[3] + ' ' + r[4])
-                .toLowerCase().indexOf(v) >= 0));
-        page = 0;
-        paint();
-    };
-    q.addEventListener('input', apply);
-    sel.addEventListener('change', apply);
-    if (pager) pager.addEventListener('click', e => {
-        const b = e.target && e.target.closest ? e.target.closest('[data-p]') : null;
-        if (!b) return;
-        page = Number(b.dataset.p) || 0;
-        paint();
-        if (body.scrollIntoView) body.scrollIntoView({ block: 'start' });
-    });
-    paint();
-}
