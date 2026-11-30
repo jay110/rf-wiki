@@ -36,7 +36,11 @@ const npcOf = ctx.__o.npcOf;
 if (!Array.isArray(PAGES)) { console.error('!! 没取到 PAGES'); process.exit(1); }
 if (!Array.isArray(GROUPS)) { console.error('!! 没取到 GROUPS'); process.exit(1); }
 
-const meta = PAGES.map(p => {
+/* 隐藏条目：只从菜单／计数／搜索索引用的元数据里摘掉。
+   PAGES 正文与专属数据包都保留 —— 直接输 #/page/ocean_text 仍能打开，
+   想恢复只要从这里删掉这一行再跑 node _build_chunks.js。 */
+const HIDDEN_KEYS = new Set(['ocean_text']);
+const meta = PAGES.filter(p => !HIDDEN_KEYS.has(p.key)).map(p => {
     const o = { key: p.key, group: p.group, title: p.title, icon: p.icon };
     if (p.gms) o.gms = p.gms.slice();
     return o;
