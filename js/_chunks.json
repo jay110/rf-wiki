@@ -111,6 +111,7 @@
       "js/rf4forge.js",
       "js/rf4shop.js",
       "js/rf4request.js",
+      "js/rf4main.js",
       "js/rf4cook.js",
       "js/fishspot4.js",
       "js/fx4s.js",
@@ -156,19 +157,19 @@
     "js/pages.js"
   ],
   "sha": {
-    "core": "2a2bd9ef87591501",
+    "core": "848ba1ea1a901f70",
     "shared": "b73fc44b8ae3e856",
     "cross": "428fe42e76b17f63",
-    "body": "7aeffe34b9dd1285",
+    "body": "497ed99dbe347565",
     "npc": "a19539db7e09baab",
     "game:rf1": "57c60e3cd2da42b3",
     "game:rf2": "a04cf7bc3dceb418",
     "game:rf3": "7710378fdb93de5f",
     "game:rff": "f7cc8d3932f40ea5",
     "game:rfo": "85c0d244323f56b2",
-    "game:rf4": "f0c058ebf17f1f5d",
+    "game:rf4": "766c58f563e1f502",
     "game:rf5": "2d7dfa77a74848b4",
     "game:azuma": "0c753ddbe99f7f39",
-    "page:changelog": "806a6c0d50ac71f8"
+    "page:changelog": "b7476511c9023ec5"
   }
 }

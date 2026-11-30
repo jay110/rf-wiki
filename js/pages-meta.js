@@ -126,6 +126,15 @@ var PAGES_META = [
         ]
     },
     {
+        "key": "rf4main",
+        "group": "basic",
+        "title": "主线流程",
+        "icon": "scroll",
+        "gms": [
+            "rf4"
+        ]
+    },
+    {
         "key": "battle",
         "group": "basic",
         "title": "战斗与弱点",

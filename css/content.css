@@ -986,6 +986,32 @@
     color: var(--accent);
 }
 
+
+/* RF4 主线：地点段 / 乐乐提示 / BOSS 招式块（正文照录，样式只为可读） */
+.content .rf4seg { margin: 0.6rem 0 1.4rem; }
+
+.content .rf4tip {
+    margin: 0.5rem 0;
+    padding: 0.6rem 0.9rem;
+    border-left: 3px solid var(--accent);
+    background: rgba(0, 0, 0, 0.035);
+    border-radius: 4px;
+}
+
+.content .rf4tip b { color: var(--accent); }
+
+.content .rf4tip .li { margin: 0.2rem 0; line-height: 1.7; }
+
+.content .rf4boss { margin: 0.6rem 0; padding: 0.5rem 0.9rem; border: 1px solid var(--line); border-radius: 4px; }
+
+.content .rf4boss > b { color: var(--accent); }
+
+.content .rf4boss .ul { margin: 0.4rem 0 0; }
+
+.content .rf4list { margin: 0.5rem 0; }
+
+.content .rf4list > b { display: block; margin-bottom: 0.3rem; }
+
 /* 海洋奖杯／许愿／巨人操作／武器招式：说明列是长句，放开换行，首列不折 */
 .content .table.rfosys table {
     min-width: 40rem;
