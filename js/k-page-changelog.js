@@ -5,6 +5,14 @@
 /* 更新日志正文 —— 由 _split_changelog.py 从 js/pages.js 拆出，按需加载
    改动请直接改这个文件（格式：一整段 HTML 模板字符串，条目数由 _test_changelog.js 统计，不在此写死） */
 const CHANGELOG_HTML = `
+<h2 class="h2">2026-11-30　第两百六十八：加了「内容有更新，刷新即可看到新版」的提示条</h2>
+<div class="txt-list">
+<p><b>为什么要这个。</b>本站的 Service Worker 走 stale-while-revalidate：回访时先把缓存壳和缓存包给出去，后台才慢慢拉新的。结果是<b>站点发了新版，老标签页却一直显示旧内容</b>，不刷新根本不知道有更新——包括上一次换镜像线路这种大改。以前只能靠人自己想起来按 F5。</p>
+<p><b>怎么发现新版。</b>页面起来 3.5 秒后，取一次线上 <code>index.html?t=时间戳</code>（<code>cache: 'no-store'</code>，绕开 Pages CDN 与 SWR），从里面正则出 <code>var REF = '…'</code>，跟当前页面记下的 <code>__BUILD_REF</code> 比。<b>REF 就是每次发版由 <code>_pub.py</code> 锁定的 commit sha</b>，改了就是真发了新版。之后每 2 分钟查一次，切回标签页也查；查到不同只弹一次。</p>
+<p><b>点「刷新」不是直接 reload。</b>因为 SW 对导航请求也是先给缓存壳，直接 reload 拿到的还是旧 HTML。所以按钮里先让 service worker 跳过等待、再把所有 cache 删掉，随后才 <code>location.reload()</code>——这样导航请求才真的走网络拿新壳。顺带给 SW 加了 <code>SKIP_WAITING</code> 消息处理。</p>
+<p><b>位置与打扰控制。</b>提示条落在底部 tabbar 上方（bottom 4.3rem），z-index 997，不挡四个 tab、不挡标题屏（9999）与 OP 浮层（900）。点「×」关掉后写 <code>sessionStorage</code>，本次会话不再弹；关标签页重开才重新检测。文案只说「刷新即可看到新版」，不写「升级／安装」这类 PWA 词——它就是一次带清缓存的刷新。</p>
+<div class="key">实测：本地把 REF 改成假值模拟新版，3.5 秒后提示条出现、点「刷新」清缓存后重载、线上新 REF 正常读到；正常版本不弹；关闭后同会话不再弹。校验：365 实例 0 异常、0 坏链、267→268 条日志、CRLF 正常。sw 缓存 v8 → v9。</div>
+</div>
 <h2 class="h2">2026-11-30　第两百六十七：镜像换成国内免费的 cdn.jsdmirror.com——一个节点管全部，6.4MB 文本包从下不完变成 1.3 秒</h2>
 <div class="txt-list">
 <p><b>先纠正一条旧结论。</b>前面几次写的「fastly 连不通」其实是本机系统代理变量把直连挡了：清掉代理后 fastly 0.49 秒就返回内核包。它真正的毛病是另一条——<b>对 png/jpg/webp 一律 301 到 raw.githubusercontent.com</b>，国内基本打不开，所以当初才拆成 fastly 发脚本、testingcf 发图两个节点。这次换节点，把这套分工一起拆了。</p>

@@ -478,6 +478,63 @@ html.op-on body {
     }
 }
 
+/* ============ 新版提示条 ============ */
+/* 落在 tabbar 上方，不挡四个 tab；z-index 低于 tabbar(998) 与标题屏(9999) */
+.newver-tip {
+    position: fixed;
+    z-index: 997;
+    left: 50%;
+    bottom: 4.3rem;
+    transform: translateX(-50%);
+    width: calc(100% - 1.2rem);
+    max-width: 27rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.55rem 0.5rem 0.85rem;
+    border-radius: 0.5rem;
+    background: #21312a;
+    color: #eef4ef;
+    font-size: 0.74rem;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
+    animation: nvup 0.25s ease-out;
+}
+
+@keyframes nvup {
+    from { opacity: 0; transform: translate(-50%, 8px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.newver-tip span {
+    flex: 1;
+    min-width: 0;
+}
+
+.newver-tip button {
+    flex: none;
+    border: 0;
+    border-radius: 0.32rem;
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.newver-tip .nv-go {
+    padding: 0.34rem 0.72rem;
+    background: var(--green-bright);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.newver-tip .nv-no {
+    padding: 0.2rem 0.3rem;
+    background: transparent;
+    color: #9db0a2;
+    font-size: 1rem;
+    line-height: 1;
+}
+
 /* ============ 分区标题 ============ */
 .section-title {
     margin: 1.1rem 1rem 0.1rem;

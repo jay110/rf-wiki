@@ -17,6 +17,7 @@
             /* 留空＝@latest：镜像会跟到最新提交（实测 @main 会滞后半天，@latest 立刻就是新版）。
                想钉死版本就填 commit sha。 */
             var REF = '3c65d4f';
+            window.__BUILD_REF = REF;   /* 给新版检测脚本比对用 */
             /* 单一国内节点：jsdmirror 完全兼容 jsDelivr 路径，免费、免注册。
                实测本仓库 7cf2a13：内核包 0.13 秒、图片 2 秒且没有 301、
                6.4MB 文本包 1.3 秒（4.9MB/s），三类资源都直接 200，
@@ -418,6 +419,86 @@
                 (toCdn ? '直连 GitHub' : '镜像 CDN') + '</div>';
             m.appendChild(d);
         }, 8000);
+    </script>
+
+    <!-- 新版提示：SW 是 stale-while-revalidate，内容更新后当前标签页仍拿旧缓存，
+         不点刷新就一直看到旧版。这里拿线上 index.html 的 REF 跟当前版本比对，
+         不同就弹条；点刷新先清 SW 缓存再重载，否则导航请求还是会命中缓存壳。 -->
+    <script>
+        (function () {
+            var REF = window.__BUILD_REF || '';
+            if (!REF) return;
+            var KEY = 'rfwiki.newver.hidden';
+            var busy = false, shown = false;
+
+            function drop() {
+                var el = document.getElementById('newverTip');
+                if (el && el.parentNode) el.parentNode.removeChild(el);
+            }
+
+            function show() {
+                if (document.getElementById('newverTip')) return;
+                var d = document.createElement('div');
+                d.id = 'newverTip';
+                d.className = 'newver-tip';
+                d.innerHTML = '<span>内容有更新，刷新即可看到新版</span>'
+                    + '<button type="button" class="nv-go">刷新</button>'
+                    + '<button type="button" class="nv-no" aria-label="关闭提示">×</button>';
+                document.body.appendChild(d);
+                d.querySelector('.nv-go').addEventListener('click', function () {
+                    if (busy) return;
+                    busy = true;
+                    (async function () {
+                        try {
+                            if ('serviceWorker' in navigator) {
+                                var regs = await navigator.serviceWorker.getRegistrations();
+                                for (var i = 0; i < regs.length; i++) {
+                                    var w = regs[i].waiting || regs[i].active;
+                                    if (w) w.postMessage({ type: 'SKIP_WAITING' });
+                                }
+                                var keys = await caches.keys();
+                                await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+                            }
+                        } catch (e) { }
+                        location.reload();
+                    })();
+                }, false);
+                d.querySelector('.nv-no').addEventListener('click', function () {
+                    try { sessionStorage.setItem(KEY, '1'); } catch (e) { }
+                    drop();
+                }, false);
+            }
+
+            function check() {
+                if (busy || shown) return;
+                busy = true;
+                (async function () {
+                    try {
+                        /* 时间戳绕开 Pages CDN 与 SWR：拿到的是线上真实的 HTML。 */
+                        var u = new URL('index.html', location.href);
+                        u.searchParams.set('t', String(Date.now()));
+                        var r = await fetch(u.href, { cache: 'no-store' });
+                        if (r.ok) {
+                            var m = /var REF = '([^']*)'/.exec(await r.text());
+                            if (m && m[1] && m[1] !== REF) {
+                                shown = true;
+                                show();
+                                return;
+                            }
+                        }
+                    } catch (e) { }
+                    finally { busy = false; }
+                })();
+            }
+
+            try { if (sessionStorage.getItem(KEY) === '1') return; } catch (e) { }
+            /* 首屏后 3.5 秒才查一次，不抢首屏带宽；之后 2 分钟一次 + 切回标签页时查。 */
+            setTimeout(check, 3500);
+            setInterval(check, 120000);
+            document.addEventListener('visibilitychange', function () {
+                if (!document.hidden) check();
+            }, false);
+        })();
     </script>
 </body>
 

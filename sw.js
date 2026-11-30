@@ -9,7 +9,7 @@
  * 升级：改了 index.html / 本文件后，把下方 CACHE 版本号 +1，activate 会清掉旧缓存重预热。
  * 常规数据更新（k-*.js 内容变、文件名不变）由 SWR 自动处理，无需改版本号。
  */
-const CACHE = 'rfwiki-swr-v8';
+const CACHE = 'rfwiki-swr-v9';
 /* 预缓存清单：这里列出的每个路径都必须真实存在，否则会白白发一次 404。
  * 逐条 add 而不是 addAll —— addAll 只要有一条失败就整体 reject，
  * 一个失效路径就能让整套离线缓存悄悄失效。 */
@@ -49,6 +49,11 @@ self.addEventListener('activate', function (e) {
         await Promise.all(ks.filter(function (k) { return k !== CACHE; })
             .map(function (k) { return caches.delete(k); }));
     })());
+});
+
+/* 新版提示条点「刷新」时发来：先放新 SW 上来，再让页面清缓存重载。 */
+self.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('fetch', function (e) {
