@@ -31,6 +31,7 @@ var K_PLAN = {
         "azuma": "js/k-azuma.js"
     },
     "pages": {
-        "changelog": "js/k-page-changelog.js"
+        "changelog": "js/k-page-changelog.js",
+        "ocean_text": "js/k-page-ocean_text.js"
     }
 };

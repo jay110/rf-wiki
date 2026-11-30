@@ -33,7 +33,7 @@ const NPC_CHUNK = ['js/npcfull.js', 'js/npc_azuma.js'];
 const NPC_FILES = new Set(NPC_CHUNK);
 
 /* 页面专属包：只在打开那一页时才下（内容大、别处用不到） */
-const PAGE_CHUNKS = { changelog: ['js/changelog.js'] };
+const PAGE_CHUNKS = { changelog: ['js/changelog.js'], ocean_text: ['js/ocean_text.js'] };
 const PAGE_FILES = new Set(Object.values(PAGE_CHUNKS).flat());
 
 /* 正文包：pages.js 是 66 个条目共用的渲染正文 + PAGES/PAGE_MAP。

@@ -512,6 +512,15 @@ var PAGES_META = [
         "icon": "users"
     },
     {
+        "key": "ocean_text",
+        "group": "lore",
+        "title": "海洋文本对照",
+        "icon": "book",
+        "gms": [
+            "rfo"
+        ]
+    },
+    {
         "key": "changelog",
         "group": "lore",
         "title": "更新日志",
