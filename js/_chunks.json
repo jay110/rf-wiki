@@ -159,7 +159,7 @@
     "js/pages.js"
   ],
   "sha": {
-    "core": "81177ba1c6ff0ec0",
+    "core": "9e6f182c4ab9208b",
     "shared": "b73fc44b8ae3e856",
     "cross": "428fe42e76b17f63",
     "body": "b1d65fb1b723364e",
@@ -172,7 +172,7 @@
     "game:rf4": "f0c058ebf17f1f5d",
     "game:rf5": "2d7dfa77a74848b4",
     "game:azuma": "0c753ddbe99f7f39",
-    "page:changelog": "6c488f5a6de07a6b",
+    "page:changelog": "2000ab5f41600c3f",
     "page:ocean_text": "c7183549570e2479"
   }
 }

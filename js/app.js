@@ -152,13 +152,12 @@ function siteUpdated() {
 /* 站点主页（#/）：站点层面的介绍与入口，不是某一部作品的攻略目录。
    攻略目录在 #/wiki，两者分开，跟版式参考站的结构一致。 */
 /* 作品卡配图地址。单文件版没有外部文件可加载，_inline.py 会转成 TITLE_DATA */
-/* ── 图片走另一条镜像 ──────────────────────────────────────────
-   jsDelivr 的 fastly 节点最快（167KB 的内核包 0.5 秒），但它对 png/jpg/webp
-   一律 301 到 raw.githubusercontent.com —— 国内基本连不上，图全变空。
-   testingcf 节点对图片直接 200（实测 70KB 约 2 秒），所以位图单独用它。
+/* ── 图片前缀 ──────────────────────────────────────────────────
+   现在 JS 与图片走同一个镜像节点 cdn.jsdmirror.com：png 直接 200，
+   不再 301 到 raw.githubusercontent.com，双节点分工那套已删。
    前缀由 index.html 的线路脚本给出（window.__IMG_BASE），这里只兜一个默认值，
    免得以后改版本号要改两处。 */
-const IMG_CDN = 'https://testingcf.jsdelivr.net/gh/jay110/rf-wiki@main/';
+const IMG_CDN = 'https://cdn.jsdmirror.com/gh/jay110/rf-wiki@main/';
 function resImg(p) {
     if (!p || /^(data:|https?:)/.test(p)) return p;
     const B = (typeof window !== 'undefined')

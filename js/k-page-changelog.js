@@ -5,6 +5,20 @@
 /* 更新日志正文 —— 由 _split_changelog.py 从 js/pages.js 拆出，按需加载
    改动请直接改这个文件（格式：一整段 HTML 模板字符串，条目数由 _test_changelog.js 统计，不在此写死） */
 const CHANGELOG_HTML = `
+<h2 class="h2">2026-11-30　第两百六十七：镜像换成国内免费的 cdn.jsdmirror.com——一个节点管全部，6.4MB 文本包从下不完变成 1.3 秒</h2>
+<div class="txt-list">
+<p><b>先纠正一条旧结论。</b>前面几次写的「fastly 连不通」其实是本机系统代理变量把直连挡了：清掉代理后 fastly 0.49 秒就返回内核包。它真正的毛病是另一条——<b>对 png/jpg/webp 一律 301 到 raw.githubusercontent.com</b>，国内基本打不开，所以当初才拆成 fastly 发脚本、testingcf 发图两个节点。这次换节点，把这套分工一起拆了。</p>
+<p><b>候选节点逐个实测，不照抄网上的清单。</b>拿本仓库 <code>7cf2a13</code> 的真文件，逐项验 sha256：</p>
+<ul>
+<li><b>cdn.jsdmirror.com</b>：内核包 0.13 秒、图片 2 秒且直接 200（不跳 raw）、<b>6.4MB 文本包 4.9MB/s、1.3 秒下完</b>，三类文件的 sha256 都与本地一致；CSS、HTML 也正常。</li>
+<li>fastly：脚本快，但图片 301 到 raw，大包超时。</li>
+<li>testingcf：图片能发，脚本 4.8 秒，大包超时。</li>
+<li>gcore：13 秒，慢。<code>cdn.jsdmirror.cn</code> 与 <code>.net</code> 当时不通；<code>gh-proxy.net</code> 只回 195 字节，不返回真文件。</li>
+</ul>
+<p><b>有个矛盾照录不裁决。</b>搜索引擎里 JSDMirror 挂着「暂停维护公告」的标题，但直接抓首页没有这个公告，且上面所有实测都正常返回、签符一致。<b>以实测为准，同时记住这类免费镜像没有 SLA</b>——所以 <code>?src=gh</code> 的直连兜底、刷新失败时的线路切换入口都原样保留。</p>
+<p><b>代码改动很小。</b><code>index.html</code> 的 <code>HOST</code>/<code>IMG_HOST</code> 两个变量合成一个 <code>MIRROR</code>；<code>&lt;base&gt;</code> 和图片前缀指向同一节点。fastly 时代给静态图标打补丁的那段 DOMContentLoaded 逻辑删掉了——png 不再被 301，图标直接走 base 就行。<code>js/app.js</code> 的 <code>resImg</code> 和 <code>__IMG_BASE</code> 保留，它们还兼任「CDN 上的内核包是不是新版」的探针：万一镜像滞后，自动切回直连。</p>
+<div class="key">实测（本机，带系统代理）：内核包 184KB / 0.13 秒、头图 PNG 35KB / 2.0 秒、文本包 6.4MB / 1.3 秒，sha256 三项全符；hash 链接拦截继续生效，设置页不跳文件列表。校验：366 页元数据一致、365 个页面实例 0 异常、0 坏链、日志 267 条。sw 缓存 v7 → v8。</div>
+</div>
 <h2 class="h2">2026-11-30　第两百六十六：作品名改成「符文工房 海洋奇缘」，顺手给大文本包松了超时闸门</h2>
 <div class="txt-list">
 <p><b>改名只改「作品名」这一层。</b><code>GAMES</code> 里那一作的 <code>name</code> 改成<b>符文工房 海洋奇缘</b>、<code>short</code> 改成<b>海洋奇缘</b>；站内 16 个源文件里写死的「符文工房 海洋」也一并换成新名，共 31 处。上一页新增的条目跟着改叫<b>「海洋奇缘文本对照」</b>。</p>

@@ -70,7 +70,7 @@ function icon(name, cls) {
    正文加载后仍按原文计算，两者由 _test_changelog.js 断言一致。 */
 const CHANGELOG_HEAD = {
     updated: "2026-11-30",
-    latest: ["第两百六十六：作品名改成「符文工房 海洋奇缘」，顺手给大文本包松了超时闸门", "第两百六十五：加了一页「海洋文本对照」——只收校对稿，没收的 10451 条一条…", "第两百六十四：每作封面右上角加了个「OP」——视频不落地，点开是站内的 B 站外…", "第两百六十三：龙之天地点「料理」只有两段话——317 天的数据一直躺在包里，只是…", "第两百六十二：切页也有进度条——真实进度只到「包」这一级，中间那段由界面自己补", "第两百六十一：镜像线路上点一下就跳去 jsDelivr 的文件列表——base …"],
+    latest: ["第两百六十七：镜像换成国内免费的 cdn.jsdmirror.com——一个节点…", "第两百六十六：作品名改成「符文工房 海洋奇缘」，顺手给大文本包松了超时闸门", "第两百六十五：加了一页「海洋文本对照」——只收校对稿，没收的 10451 条一条…", "第两百六十四：每作封面右上角加了个「OP」——视频不落地，点开是站内的 B 站外…", "第两百六十三：龙之天地点「料理」只有两段话——317 天的数据一直躺在包里，只是…", "第两百六十二：切页也有进度条——真实进度只到「包」这一级，中间那段由界面自己补"],
 };
 
 ;
@@ -1218,13 +1218,12 @@ function siteUpdated() {
 /* 站点主页（#/）：站点层面的介绍与入口，不是某一部作品的攻略目录。
    攻略目录在 #/wiki，两者分开，跟版式参考站的结构一致。 */
 /* 作品卡配图地址。单文件版没有外部文件可加载，_inline.py 会转成 TITLE_DATA */
-/* ── 图片走另一条镜像 ──────────────────────────────────────────
-   jsDelivr 的 fastly 节点最快（167KB 的内核包 0.5 秒），但它对 png/jpg/webp
-   一律 301 到 raw.githubusercontent.com —— 国内基本连不上，图全变空。
-   testingcf 节点对图片直接 200（实测 70KB 约 2 秒），所以位图单独用它。
+/* ── 图片前缀 ──────────────────────────────────────────────────
+   现在 JS 与图片走同一个镜像节点 cdn.jsdmirror.com：png 直接 200，
+   不再 301 到 raw.githubusercontent.com，双节点分工那套已删。
    前缀由 index.html 的线路脚本给出（window.__IMG_BASE），这里只兜一个默认值，
    免得以后改版本号要改两处。 */
-const IMG_CDN = 'https://testingcf.jsdelivr.net/gh/jay110/rf-wiki@main/';
+const IMG_CDN = 'https://cdn.jsdmirror.com/gh/jay110/rf-wiki@main/';
 function resImg(p) {
     if (!p || /^(data:|https?:)/.test(p)) return p;
     const B = (typeof window !== 'undefined')
